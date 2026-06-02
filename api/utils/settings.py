@@ -16,15 +16,20 @@ class Settings(BaseSettings):
     ALGORITHM: str = config("ALGORITHM")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = config("ACCESS_TOKEN_EXPIRE_MINUTES")
     JWT_REFRESH_EXPIRY: int = config("JWT_REFRESH_EXPIRY")
+    REFRESH_TOKEN_EXPIRE_DAYS: int = config("REFRESH_TOKEN_EXPIRE_DAYS", default=7, cast=int)
 
     APP_URL: str = config("APP_URL")
     JOB_APP_URL: str = config("JOB_APP_URL")
+    FRONTEND_URL: str = config("FRONTEND_URL", default="http://localhost:5174")
 
+    # Mail
     MAIL_USERNAME: str = config("MAIL_USERNAME")
     MAIL_PASSWORD: str = config("MAIL_PASSWORD")
     MAIL_FROM: str = config("MAIL_FROM")
+    MAIL_FROM_NAME: str = config("MAIL_FROM_NAME", default="Zindora")
     MAIL_PORT: int = config("MAIL_PORT")
     MAIL_SERVER: str = config("MAIL_SERVER")
+    MAIL_TLS: bool = config("MAIL_TLS", default=True, cast=bool)
 
     # Database configurations
     DB_HOST: str = config("DB_HOST")
@@ -35,10 +40,20 @@ class Settings(BaseSettings):
     DB_TYPE: str = config("DB_TYPE")
     DB_URL: str = config("DB_URL")
 
+    # OAuth
+    GOOGLE_CLIENT_ID: str = config("GOOGLE_CLIENT_ID", default="")
+    GOOGLE_CLIENT_SECRET: str = config("GOOGLE_CLIENT_SECRET", default="")
+    APPLE_CLIENT_ID: str = config("APPLE_CLIENT_ID", default="")
+    APPLE_CLIENT_SECRET: str = config("APPLE_CLIENT_SECRET", default="")
+    APPLE_TEAM_ID: str = config("APPLE_TEAM_ID", default="")
+    APPLE_KEY_ID: str = config("APPLE_KEY_ID", default="")
+
+    # Payments
     FLUTTERWAVE_SECRET: str = config("FLUTTERWAVE_SECRET")
     FLW_SECRET_HASH: str = config("FLW_SECRET_HASH")
     STRIPE_SECRET: str = config("STRIPE_SECRET")
 
+    # AI / Media APIs
     OPENAI_API_KEY: str = config("OPENAI_API_KEY")
     ASSEMBLYAI_API_KEY: str = config("ASSEMBLYAI_API_KEY")
     OPENROUTER_API_KEY: str = config("OPENROUTER_API_KEY")
@@ -48,7 +63,6 @@ class Settings(BaseSettings):
     REPLICATE_API_TOKEN: str = config("REPLICATE_API_TOKEN")
 
     PIXABAY_API_KEY: str = config("PIXABAY_API_KEY")
-    # FREEPIK_API_KEY: str = config("FREEPIK_API_KEY")
     UNSPLASH_ACCESS_KEY: str = config("UNSPLASH_ACCESS_KEY")
     UNSPLASH_SECRET_KEY: str = config("UNSPLASH_SECRET_KEY")
     PEXELS_API_KEY: str = config("PEXELS_API_KEY")
@@ -73,9 +87,7 @@ class Settings(BaseSettings):
 
     @property
     def ACTIVATE_TOOL_TRACKING(self) -> bool:
-        # Get the environment variable as a string
         activate_tool_tracking_str = config("ACTIVATE_TOOL_TRACKING", default="True")
-        # Convert the string to a boolean, defaulting to True if conversion fails
         return activate_tool_tracking_str.lower() in {"true", "1", "yes"}
 
 

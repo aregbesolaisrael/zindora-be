@@ -2892,3 +2892,315 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 2026-01-09 16:26:16,545 - INFO - main.py:104: 127.0.0.1 - "GET /api/v1/dashboard/summary HTTP/1.1" 200 - 0.024s
 2026-01-12 09:56:21,107 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.061s
 2026-01-12 09:56:22,705 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.002s
+2026-03-24 13:21:55,468 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.001s
+2026-03-24 13:21:55,741 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.000s
+2026-03-24 13:21:59,004 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 13:22:07,165 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.003s
+2026-03-24 14:18:31,307 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:31,592 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.003s
+2026-03-24 14:18:32,931 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:33,018 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:33,660 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:33,736 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:33,965 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:34,048 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:34,656 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-03-24 14:18:34,730 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-03-24 15:58:16,851 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-03-24 15:58:19,495 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.044s
+2026-03-24 16:03:41,621 - INFO - main.py:203: Exception occured | /api/v1/auth/register | 500
+2026-03-24 16:03:41,622 - INFO - main.py:204: [ERROR] - An error occured | (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8), <class 'sqlalchemy.exc.OperationalError'> (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8) 164
+2026-03-24 16:07:10,021 - INFO - main.py:203: Exception occured | /api/v1/auth/register | 500
+2026-03-24 16:07:10,021 - INFO - main.py:204: [ERROR] - An error occured | (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8), <class 'sqlalchemy.exc.OperationalError'> (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8) 164
+2026-04-08 10:29:40,562 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.001s
+2026-04-08 10:29:40,921 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.001s
+2026-04-08 10:29:44,185 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-08 10:29:47,390 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.017s
+2026-04-08 11:34:12,424 - INFO - main.py:203: Exception occured | /api/v1/auth/register | 500
+2026-04-08 11:34:12,425 - INFO - main.py:204: [ERROR] - An error occured | (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8), <class 'sqlalchemy.exc.OperationalError'> (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8) 164
+2026-04-08 12:59:21,667 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.004s
+2026-04-08 12:59:41,951 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:42,136 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.029s
+2026-04-08 12:59:44,035 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:44,125 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:47,119 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:47,208 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:47,858 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:47,955 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:50,686 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:50,775 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:52,162 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-08 12:59:52,249 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:52,758 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-04-08 12:59:52,844 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.000s
+2026-04-08 13:00:15,959 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'confirm_password'), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-08 13:00:15,960 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body', 'confirm_password'), 'msg': 'Value error, Passwords do not match.', 'input': 'string', 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body', 'confirm_password'), 'msg': 'Value error, Passwords do not match.', 'input': 'string', 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-08 13:00:15,960 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.012s
+2026-04-08 13:09:46,995 - INFO - main.py:203: Exception occured | /api/v1/auth/register | 500
+2026-04-08 13:09:46,996 - INFO - main.py:204: [ERROR] - An error occured | (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8), <class 'sqlalchemy.exc.OperationalError'> (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  role "postgres" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8) 164
+2026-04-08 13:14:45,247 - ERROR - email.py:86: Failed to send email to israeltheory@gmail.com: Connection unexpectedly closed
+2026-04-08 13:14:45,248 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 10.952s
+2026-04-09 09:23:54,137 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-09 09:23:54,137 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-09 09:23:54,137 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.006s
+2026-04-09 09:23:55,384 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-09 09:23:55,384 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-09 09:23:55,384 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.001s
+2026-04-09 09:24:55,949 - INFO - main.py:135: HTTPException: /api/v1/auth/register | 409 | An account with this email already exists.
+2026-04-09 09:24:55,949 - INFO - main.py:138: [ERROR] - An error occured | 409: An account with this email already exists., <class 'fastapi.exceptions.HTTPException'> 409: An account with this email already exists. line 42
+2026-04-09 09:24:55,949 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 409 - 0.083s
+2026-04-09 09:25:20,675 - ERROR - email.py:86: Failed to send email to isltimi1000@gmail.com: Connection unexpectedly closed
+2026-04-09 09:25:20,678 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 10.713s
+2026-04-09 09:26:42,386 - INFO - main.py:135: HTTPException: /api/v1/auth/verify-email | 400 | Token is invalid or has expired.
+2026-04-09 09:26:42,386 - INFO - main.py:138: [ERROR] - An error occured | 400: Token is invalid or has expired., <class 'fastapi.exceptions.HTTPException'> 400: Token is invalid or has expired. line 42
+2026-04-09 09:26:42,387 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 400 - 0.003s
+2026-04-09 09:26:57,063 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/resend-verification HTTP/1.1" 200 - 0.013s
+2026-04-09 09:30:23,706 - INFO - email.py:82: Email sent to isltimi1000@gmail.com | subject: Verify your Zindora account
+2026-04-09 09:30:23,707 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/resend-verification HTTP/1.1" 200 - 3.654s
+2026-04-09 09:31:31,655 - INFO - email.py:82: Email sent to isltimi1000@gmail.com | subject: Welcome to Zindora!
+2026-04-09 09:31:31,656 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 200 - 3.106s
+2026-04-09 09:31:59,557 - INFO - main.py:203: Exception occured | /api/v1/auth/login | 500
+2026-04-09 09:31:59,558 - INFO - main.py:204: [ERROR] - An error occured | malformed bcrypt hash (checksum must be exactly 31 chars), <class 'ValueError'> malformed bcrypt hash (checksum must be exactly 31 chars) 164
+2026-04-09 09:32:23,299 - INFO - main.py:135: HTTPException: /api/v1/auth/login | 401 | Invalid credentials.
+2026-04-09 09:32:23,300 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid credentials., <class 'fastapi.exceptions.HTTPException'> 401: Invalid credentials. line 42
+2026-04-09 09:32:23,301 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 401 - 0.194s
+2026-04-09 09:34:38,430 - INFO - email.py:82: Email sent to user@example.com | subject: Your Zindora verification code: 086847
+2026-04-09 09:34:38,432 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/send-otp HTTP/1.1" 200 - 3.625s
+2026-04-09 09:35:05,159 - INFO - email.py:82: Email sent to isltimi1000@gmail.com | subject: Your Zindora verification code: 778544
+2026-04-09 09:35:05,160 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/send-otp HTTP/1.1" 200 - 3.596s
+2026-04-09 09:35:13,572 - INFO - main.py:135: HTTPException: /api/v1/auth/verify-otp | 400 | Invalid OTP. 4 attempt(s) remaining.
+2026-04-09 09:35:13,572 - INFO - main.py:138: [ERROR] - An error occured | 400: Invalid OTP. 4 attempt(s) remaining., <class 'fastapi.exceptions.HTTPException'> 400: Invalid OTP. 4 attempt(s) remaining. line 42
+2026-04-09 09:35:13,572 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/verify-otp HTTP/1.1" 400 - 0.183s
+2026-04-09 09:35:54,328 - INFO - main.py:135: HTTPException: /api/v1/auth/verify-otp | 400 | Invalid OTP. 4 attempt(s) remaining.
+2026-04-09 09:35:54,329 - INFO - main.py:138: [ERROR] - An error occured | 400: Invalid OTP. 4 attempt(s) remaining., <class 'fastapi.exceptions.HTTPException'> 400: Invalid OTP. 4 attempt(s) remaining. line 42
+2026-04-09 09:35:54,329 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/verify-otp HTTP/1.1" 400 - 0.186s
+2026-04-09 09:36:13,964 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/verify-otp HTTP/1.1" 200 - 0.182s
+2026-04-09 09:36:58,055 - INFO - main.py:135: HTTPException: /api/v1/users/me | 403 | Not authenticated
+2026-04-09 09:36:58,056 - INFO - main.py:138: [ERROR] - An error occured | 403: Not authenticated, <class 'fastapi.exceptions.HTTPException'> 403: Not authenticated line 42
+2026-04-09 09:36:58,059 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me HTTP/1.1" 403 - 0.004s
+2026-04-09 09:37:07,991 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-09 09:37:07,991 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-09 09:37:07,992 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.006s
+2026-04-09 09:38:25,926 - INFO - email.py:82: Email sent to israelaregbe@gmail.com | subject: Verify your Zindora account
+2026-04-09 09:38:25,928 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 3.574s
+2026-04-09 09:40:51,410 - INFO - main.py:135: HTTPException: /api/v1/auth/verify-email | 400 | Token is invalid or has expired.
+2026-04-09 09:40:51,411 - INFO - main.py:138: [ERROR] - An error occured | 400: Token is invalid or has expired., <class 'fastapi.exceptions.HTTPException'> 400: Token is invalid or has expired. line 42
+2026-04-09 09:40:51,411 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 400 - 0.005s
+2026-04-09 09:41:14,706 - INFO - email.py:82: Email sent to israelaregbe@gmail.com | subject: Welcome to Zindora!
+2026-04-09 09:41:14,708 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 200 - 3.354s
+2026-04-09 09:41:24,141 - INFO - main.py:135: HTTPException: /api/v1/users/me | 401 | Invalid authentication credentials
+2026-04-09 09:41:24,142 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid authentication credentials, <class 'fastapi.exceptions.HTTPException'> 401: Invalid authentication credentials line 42
+2026-04-09 09:41:24,142 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me HTTP/1.1" 401 - 0.001s
+2026-04-09 09:41:39,677 - INFO - main.py:135: HTTPException: /api/v1/users/me/verification-status | 401 | Invalid authentication credentials
+2026-04-09 09:41:39,677 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid authentication credentials, <class 'fastapi.exceptions.HTTPException'> 401: Invalid authentication credentials line 42
+2026-04-09 09:41:39,677 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me/verification-status HTTP/1.1" 401 - 0.001s
+2026-04-09 09:42:30,987 - INFO - main.py:203: Exception occured | /api/v1/auth/login | 500
+2026-04-09 09:42:30,987 - INFO - main.py:204: [ERROR] - An error occured | malformed bcrypt hash (checksum must be exactly 31 chars), <class 'ValueError'> malformed bcrypt hash (checksum must be exactly 31 chars) 164
+2026-04-09 09:43:02,084 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.194s
+2026-04-09 09:43:34,205 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me HTTP/1.1" 200 - 0.009s
+2026-04-09 09:43:45,070 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me/verification-status HTTP/1.1" 200 - 0.007s
+2026-04-09 09:43:59,892 - INFO - main.py:135: HTTPException: /api/v1/admin/users | 403 | Insufficient permissions. Required: admin
+2026-04-09 09:43:59,892 - INFO - main.py:138: [ERROR] - An error occured | 403: Insufficient permissions. Required: admin, <class 'fastapi.exceptions.HTTPException'> 403: Insufficient permissions. Required: admin line 42
+2026-04-09 09:43:59,892 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/admin/users HTTP/1.1" 403 - 0.003s
+2026-04-09 09:52:22,435 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-09 09:52:22,435 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-09 09:52:22,436 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.006s
+2026-04-09 09:53:24,300 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 09:53:24,301 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 09:53:24,301 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.003s
+2026-04-09 09:53:47,068 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 09:53:47,069 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 09:53:47,069 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.002s
+2026-04-09 09:54:01,322 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 09:54:01,322 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 09:54:01,322 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.001s
+2026-04-09 09:54:06,143 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 09:54:06,143 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 09:54:06,144 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.001s
+2026-04-09 09:54:10,617 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 09:54:10,617 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 09:54:10,617 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.002s
+2026-04-09 10:12:52,839 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.004s
+2026-04-09 10:12:54,349 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.031s
+2026-04-09 10:13:32,111 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'type': 'literal_error'}]
+2026-04-09 10:13:32,111 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'literal_error', 'loc': ('body', 'user_type'), 'msg': "Input should be 'buyer', 'seller' or 'business'", 'input': 'admin', 'ctx': {'expected': "'buyer', 'seller' or 'business'"}}] line 42
+2026-04-09 10:13:32,111 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.003s
+2026-04-09 10:56:38,338 - INFO - main.py:135: HTTPException: /api/v1/admin/verifications | 403 | Not authenticated
+2026-04-09 10:56:38,339 - INFO - main.py:138: [ERROR] - An error occured | 403: Not authenticated, <class 'fastapi.exceptions.HTTPException'> 403: Not authenticated line 42
+2026-04-09 10:56:38,339 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/admin/verifications HTTP/1.1" 403 - 0.002s
+2026-04-09 10:56:43,403 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.248s
+2026-04-09 10:57:08,903 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/admin/verifications HTTP/1.1" 200 - 0.008s
+2026-04-09 10:57:30,574 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/users/me HTTP/1.1" 200 - 0.003s
+2026-04-09 11:00:32,863 - INFO - email.py:82: Email sent to doblafia@gmail.com | subject: Verify your Zindora account
+2026-04-09 11:00:32,864 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 78.486s
+2026-04-09 11:04:14,294 - INFO - email.py:82: Email sent to doblafia@gmail.com | subject: Welcome to Zindora!
+2026-04-09 11:04:14,296 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 200 - 3.784s
+2026-04-09 11:04:41,109 - INFO - email.py:82: Email sent to user@example.com | subject: Your Zindora verification code: 471484
+2026-04-09 11:04:41,111 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/send-otp HTTP/1.1" 200 - 3.794s
+2026-04-09 11:04:45,671 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/resend-verification HTTP/1.1" 200 - 0.002s
+2026-04-09 11:04:50,870 - INFO - main.py:203: Exception occured | /api/v1/auth/login | 500
+2026-04-09 11:04:50,870 - INFO - main.py:204: [ERROR] - An error occured | malformed bcrypt hash (checksum must be exactly 31 chars), <class 'ValueError'> malformed bcrypt hash (checksum must be exactly 31 chars) 164
+2026-04-09 11:04:58,449 - INFO - main.py:135: HTTPException: /api/v1/auth/refresh | 401 | Invalid refresh token
+2026-04-09 11:04:58,449 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid refresh token, <class 'fastapi.exceptions.HTTPException'> 401: Invalid refresh token line 42
+2026-04-09 11:04:58,451 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/refresh HTTP/1.1" 401 - 0.003s
+2026-04-09 11:05:04,429 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/logout HTTP/1.1" 200 - 0.002s
+2026-04-09 11:05:15,778 - INFO - main.py:135: HTTPException: /api/v1/auth/verify-otp | 400 | Invalid OTP. 4 attempt(s) remaining.
+2026-04-09 11:05:15,778 - INFO - main.py:138: [ERROR] - An error occured | 400: Invalid OTP. 4 attempt(s) remaining., <class 'fastapi.exceptions.HTTPException'> 400: Invalid OTP. 4 attempt(s) remaining. line 42
+2026-04-09 11:05:15,778 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/verify-otp HTTP/1.1" 400 - 0.183s
+2026-04-09 11:05:23,161 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/forgot-password HTTP/1.1" 200 - 0.006s
+2026-04-09 11:05:28,477 - INFO - main.py:162: RequestValidationError: /api/v1/auth/reset-password | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-04-09 11:05:28,477 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'token': 'string', 'new_password': 'stringst', 'confirm_password': 'string'}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'token': 'string', 'new_password': 'stringst', 'confirm_password': 'string'}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-04-09 11:05:28,477 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/reset-password HTTP/1.1" 422 - 0.003s
+2026-04-09 11:05:34,506 - INFO - main.py:135: HTTPException: /api/v1/auth/change-password | 400 | Current password is incorrect.
+2026-04-09 11:05:34,506 - INFO - main.py:138: [ERROR] - An error occured | 400: Current password is incorrect., <class 'fastapi.exceptions.HTTPException'> 400: Current password is incorrect. line 42
+2026-04-09 11:05:34,506 - INFO - main.py:101: 127.0.0.1 - "PATCH /api/v1/auth/change-password HTTP/1.1" 400 - 0.180s
+2026-04-09 13:30:26,727 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/register HTTP/1.1" 200 - 0.001s
+2026-04-09 13:30:30,911 - INFO - email.py:82: Email sent to isltimi@yahoo.com | subject: Verify your Zindora account
+2026-04-09 13:30:30,914 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 4.184s
+2026-04-09 13:37:07,759 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 - 0.000s
+2026-04-09 13:37:07,942 - INFO - main.py:135: HTTPException: /api/v1/auth/login | 403 | Please verify your email before logging in.
+2026-04-09 13:37:07,942 - INFO - main.py:138: [ERROR] - An error occured | 403: Please verify your email before logging in., <class 'fastapi.exceptions.HTTPException'> 403: Please verify your email before logging in. line 42
+2026-04-09 13:37:07,942 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 403 - 0.181s
+2026-04-09 13:44:22,840 - INFO - main.py:135: HTTPException: /api/v1/auth/login | 401 | Invalid credentials.
+2026-04-09 13:44:22,841 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid credentials., <class 'fastapi.exceptions.HTTPException'> 401: Invalid credentials. line 42
+2026-04-09 13:44:22,841 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 401 - 0.189s
+2026-04-09 13:45:26,644 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.216s
+2026-04-09 13:45:42,603 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.181s
+2026-04-24 11:03:09,526 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.002s
+2026-04-24 11:03:09,570 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.000s
+2026-04-24 11:03:13,553 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-24 11:03:14,725 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.022s
+2026-04-27 13:59:14,348 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.001s
+2026-04-27 13:59:14,414 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.001s
+2026-04-27 13:59:20,600 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-04-27 13:59:23,176 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.041s
+2026-05-06 16:06:35,936 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.001s
+2026-05-06 16:06:40,433 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-05-06 16:06:40,531 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.026s
+2026-05-07 10:26:19,374 - INFO - main.py:101: 127.0.0.1 - "GET / HTTP/1.1" 200 - 0.001s
+2026-05-07 10:26:19,459 - INFO - main.py:101: 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 - 0.001s
+2026-05-07 10:26:23,581 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.001s
+2026-05-07 10:26:23,738 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.027s
+2026-05-07 10:26:37,291 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 - 0.000s
+2026-05-07 10:26:37,658 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.364s
+2026-05-07 10:27:46,073 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.000s
+2026-05-07 10:27:46,075 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.002s
+2026-05-07 10:27:46,083 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.006s
+2026-05-07 10:27:46,085 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.003s
+2026-05-07 10:27:47,092 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 10:27:47,092 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 10:32:40,952 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 10:32:40,953 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 10:32:41,957 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.000s
+2026-05-07 10:32:41,958 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.000s
+2026-05-07 10:33:04,201 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 10:33:04,201 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 10:33:05,208 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.000s
+2026-05-07 10:33:05,208 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:09,429 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings/saved HTTP/1.1" 200 - 0.002s
+2026-05-07 11:05:09,430 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings/mine HTTP/1.1" 200 - 0.003s
+2026-05-07 11:05:09,435 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/saved HTTP/1.1" 404 - 0.002s
+2026-05-07 11:05:09,435 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/mine HTTP/1.1" 404 - 0.002s
+2026-05-07 11:05:10,439 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/mine HTTP/1.1" 404 - 0.000s
+2026-05-07 11:05:10,440 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/saved HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:16,838 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.000s
+2026-05-07 11:05:16,839 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.001s
+2026-05-07 11:05:16,841 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:16,842 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:17,857 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:17,857 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.002s
+2026-05-07 11:05:22,751 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 - 0.000s
+2026-05-07 11:05:22,974 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 200 - 0.222s
+2026-05-07 11:05:23,002 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/saved HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:23,003 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/mine HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:24,007 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/saved HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:24,007 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings/mine HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:24,182 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:24,182 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:25,189 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:25,189 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:25,923 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:25,923 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:05:26,935 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.000s
+2026-05-07 11:05:26,935 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 11:22:57,464 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-05-07 11:22:57,464 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-05-07 11:22:57,464 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.009s
+2026-05-07 12:11:05,504 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.001s
+2026-05-07 12:11:05,505 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.002s
+2026-05-07 12:11:05,509 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.002s
+2026-05-07 12:11:05,509 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-07 12:13:34,503 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 12:13:34,504 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.002s
+2026-05-07 12:52:13,600 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-07 12:52:13,601 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.002s
+2026-05-07 16:24:18,975 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.001s
+2026-05-07 16:24:18,977 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.003s
+2026-05-07 16:24:18,981 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.003s
+2026-05-07 16:24:18,983 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.003s
+2026-05-07 16:24:32,165 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.000s
+2026-05-07 16:24:32,445 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.001s
+2026-05-07 16:24:37,565 - INFO - main.py:162: RequestValidationError: /api/v1/auth/register | [{'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'type': 'value_error'}]
+2026-05-07 16:24:37,565 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'value_error', 'loc': ('body',), 'msg': 'Value error, Passwords do not match.', 'input': {'full_name': 'string', 'email': 'user@example.com', 'phone': 'string', 'password': 'stringst', 'confirm_password': 'string', 'user_type': 'buyer', 'business_name': 'string', 'lga': 'string', 'accept_terms': True}, 'ctx': {'error': ValueError('Passwords do not match.')}}] line 42
+2026-05-07 16:24:37,565 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 422 - 0.009s
+2026-05-07 16:26:17,426 - INFO - email.py:82: Email sent to onlythemuffinman@gmail.com | subject: Verify your Zindora account
+2026-05-07 16:26:17,431 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/register HTTP/1.1" 201 - 6.229s
+2026-05-07 16:28:14,255 - INFO - email.py:82: Email sent to onlythemuffinman@gmail.com | subject: Welcome to Zindora!
+2026-05-07 16:28:14,259 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/auth/verify-email HTTP/1.1" 200 - 3.878s
+2026-05-07 17:00:10,890 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.001s
+2026-05-07 17:00:10,892 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.004s
+2026-05-07 17:00:10,896 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.002s
+2026-05-07 17:00:10,896 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-08 08:19:59,660 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.001s
+2026-05-08 08:19:59,661 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.003s
+2026-05-08 08:19:59,665 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.002s
+2026-05-08 08:19:59,665 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.002s
+2026-05-08 08:20:13,202 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-08 08:20:13,202 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-08 08:35:36,797 - INFO - main.py:101: 127.0.0.1 - "GET /docs HTTP/1.1" 200 - 0.002s
+2026-05-08 08:35:37,058 - INFO - main.py:101: 127.0.0.1 - "GET /openapi.json HTTP/1.1" 200 - 0.001s
+2026-05-08 09:03:53,874 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/listings HTTP/1.1" 200 - 0.000s
+2026-05-08 09:03:53,874 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/categories HTTP/1.1" 200 - 0.001s
+2026-05-08 09:03:53,876 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-08 09:03:53,877 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-08 09:05:01,058 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/listings HTTP/1.1" 404 - 0.001s
+2026-05-08 09:05:01,058 - INFO - main.py:101: 127.0.0.1 - "GET /api/v1/categories HTTP/1.1" 404 - 0.001s
+2026-05-08 11:26:30,378 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 - 0.002s
+2026-05-08 11:26:30,383 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 - 0.007s
+2026-05-08 11:26:30,466 - INFO - main.py:135: HTTPException: /api/v1/auth/refresh | 401 | Invalid token type
+2026-05-08 11:26:30,467 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid token type, <class 'fastapi.exceptions.HTTPException'> 401: Invalid token type line 42
+2026-05-08 11:26:30,467 - INFO - main.py:135: HTTPException: /api/v1/auth/refresh | 401 | Invalid token type
+2026-05-08 11:26:30,467 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid token type, <class 'fastapi.exceptions.HTTPException'> 401: Invalid token type line 42
+2026-05-08 11:26:30,467 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/refresh HTTP/1.1" 401 - 0.067s
+2026-05-08 11:26:30,468 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/refresh HTTP/1.1" 401 - 0.068s
+2026-05-08 11:43:26,211 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 - 0.002s
+2026-05-08 11:43:26,218 - INFO - main.py:162: RequestValidationError: /api/v1/auth/login | [{'loc': ('body', 'email'), 'msg': 'Field required', 'type': 'missing'}]
+2026-05-08 11:43:26,218 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'missing', 'loc': ('body', 'email'), 'msg': 'Field required', 'input': {'login': 'isltimi1000@gmail.com', 'password': ''}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'missing', 'loc': ('body', 'email'), 'msg': 'Field required', 'input': {'login': 'isltimi1000@gmail.com', 'password': ''}}] line 42
+2026-05-08 11:43:26,218 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 422 - 0.004s
+2026-05-08 11:43:28,743 - INFO - main.py:162: RequestValidationError: /api/v1/auth/login | [{'loc': ('body', 'email'), 'msg': 'Field required', 'type': 'missing'}]
+2026-05-08 11:43:28,743 - INFO - main.py:163: [ERROR] - An error occured | [{'type': 'missing', 'loc': ('body', 'email'), 'msg': 'Field required', 'input': {'login': 'isltimi1000@gmail.com', 'password': 'kj'}}], <class 'fastapi.exceptions.RequestValidationError'> [{'type': 'missing', 'loc': ('body', 'email'), 'msg': 'Field required', 'input': {'login': 'isltimi1000@gmail.com', 'password': 'kj'}}] line 42
+2026-05-08 11:43:28,743 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/login HTTP/1.1" 422 - 0.001s
+2026-05-08 11:44:07,949 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 - 0.000s
+2026-05-08 11:44:07,951 - INFO - main.py:101: 127.0.0.1 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 - 0.001s
+2026-05-08 11:44:07,968 - INFO - main.py:135: HTTPException: /api/v1/auth/refresh | 401 | Invalid token type
+2026-05-08 11:44:07,969 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid token type, <class 'fastapi.exceptions.HTTPException'> 401: Invalid token type line 42
+2026-05-08 11:44:07,969 - INFO - main.py:135: HTTPException: /api/v1/auth/refresh | 401 | Invalid token type
+2026-05-08 11:44:07,969 - INFO - main.py:138: [ERROR] - An error occured | 401: Invalid token type, <class 'fastapi.exceptions.HTTPException'> 401: Invalid token type line 42
+2026-05-08 11:44:07,969 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/refresh HTTP/1.1" 401 - 0.018s
+2026-05-08 11:44:07,969 - INFO - main.py:101: 127.0.0.1 - "POST /api/v1/auth/refresh HTTP/1.1" 401 - 0.017s
