@@ -15,7 +15,8 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-database_url = decouple_config("DB_URL")
+from api.utils.settings import settings
+database_url = getattr(settings, "DB_URL", "")
 
 # Set the SQLAlchemy URL dynamically
 config.set_main_option("sqlalchemy.url", database_url)
