@@ -99,6 +99,11 @@ class ResendVerificationRequest(BaseModel):
     email: EmailStr
 
 
+class VerifyEmailRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    token: str
+
+
 # ---------------------------------------------------------------------------
 # Response schemas (imported from user schema to avoid circular import)
 # ---------------------------------------------------------------------------

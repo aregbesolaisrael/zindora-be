@@ -40,6 +40,10 @@ from api.v1.models.verification_video import VendorVerificationVideo, VideoRevie
 from api.v1.models.admin_audit_log import AdminAuditLog
 from api.v1.models.moderation_flag import ModerationFlag
 
+# Chat
+from api.v1.models.chat import ChatRoom, ChatMessage
+
+
 
 __all__ = [
     # Auth
@@ -73,4 +77,7 @@ __all__ = [
     # Moderation
     "AdminAuditLog",
     "ModerationFlag",
+    # Chat
+    "ChatRoom",
+    "ChatMessage",
 ]

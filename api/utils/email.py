@@ -92,7 +92,9 @@ def send_email(
 # ---------------------------------------------------------------------------
 
 def send_verification_email(to_email: str, full_name: str, token: str) -> bool:
-    verify_url = f"{settings.FRONTEND_URL}/verify-email?token={token}"
+    # Link must point to the backend GET endpoint — clicking a link fires a GET.
+    # The backend will verify the token and redirect to the frontend.
+    verify_url = f"{settings.APP_URL.rstrip('/')}/api/v1/auth/verify-email?token={token}"
     return send_email(
         to_email=to_email,
         subject="Verify your Zindora account",

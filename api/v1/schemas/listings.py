@@ -48,6 +48,7 @@ class ListingCreate(BaseModel):
     address_visible: bool = False
     thumbnail_url: Optional[str] = None
     image_urls: Optional[List[str]] = Field(default_factory=list)
+    publish: bool = False
 
 
 class ListingUpdate(BaseModel):
@@ -65,6 +66,19 @@ class ListingUpdate(BaseModel):
     lga: Optional[str] = None
     address_visible: Optional[bool] = None
     thumbnail_url: Optional[str] = None
+    is_public: Optional[bool] = None
+
+
+class ListingImageAttachRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    image_urls: List[str] = Field(..., min_length=1)
+
+
+class ListingImageReorderRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    image_ids: List[str] = Field(..., min_length=1)
 
 
 # ---------------------------------------------------------------------------
@@ -95,12 +109,15 @@ class ListingRead(BaseModel):
     is_public: bool
     thumbnail_url: Optional[str] = None
     view_count: int
-    images: List[ListingImageRead] = []
+    images: List[ListingImageRead] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
 
     @classmethod
-    def from_orm_model(cls, listing, vendor=None, category=None) -> "ListingRead":
+    def from_orm_model(cls, listing, vendor=None, category=None, images=None) -> "ListingRead":
+        # Use pre-fetched images if provided; fall back to ORM relationship
+        # (which may fail with DetachedInstanceError on detached instances)
+        imgs = images if images is not None else listing.images
         return cls(
             id=listing.id,
             vendor_id=listing.vendor_id,
@@ -121,9 +138,9 @@ class ListingRead(BaseModel):
             status=listing.status.value if hasattr(listing.status, "value") else listing.status,
             is_featured=listing.is_featured,
             is_public=listing.is_public,
-            thumbnail_url=listing.thumbnail_url,
+            thumbnail_url=listing.thumbnail_url or (imgs[0].url if imgs else None),
             view_count=listing.view_count,
-            images=[ListingImageRead.model_validate(img) for img in listing.images],
+            images=[ListingImageRead.model_validate(img) for img in imgs],
             created_at=listing.created_at,
             updated_at=listing.updated_at,
         )

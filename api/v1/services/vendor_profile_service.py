@@ -68,8 +68,8 @@ class VendorProfileService:
         user = self._get_or_404_user(vendor_id, db)
         if user.user_type not in (UserType.seller, UserType.business):
             raise HTTPException(status_code=404, detail="Vendor not found.")
-        profile = db.query(VendorProfile).filter(VendorProfile.vendor_id == vendor_id).first()
-        if not profile or not profile.is_public:
+        profile = self.get_or_create_profile(user, db)
+        if not profile.is_public:
             raise HTTPException(status_code=404, detail="Vendor profile not found or not public.")
         return VendorProfilePublicRead.from_orm_model(profile, user).model_dump()
 

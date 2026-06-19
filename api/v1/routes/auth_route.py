@@ -31,6 +31,7 @@ from api.v1.schemas.auth import (
     ResetPasswordRequest,
     SendOTPRequest,
     VerifyOTPRequest,
+    VerifyEmailRequest,
 )
 from api.v1.services.auth import auth_service
 
@@ -66,13 +67,41 @@ async def register(
 @auth.get(
     "/verify-email",
     status_code=status.HTTP_200_OK,
-    summary="Verify email address via token link",
+    summary="Verify email address via token link (GET — triggered by email link click)",
 )
-def verify_email(
-    token: str = Query(..., description="JWT from verification email"),
+def verify_email_get(
+    token: str = Query(..., description="Email verification token from the link"),
     db: Session = Depends(get_db),
 ):
+    """
+    Handles the link clicked in the verification email.
+    After verifying the token the user is redirected to the frontend.
+    """
     result = auth_service.verify_email(token, db)
+    # Redirect to frontend if configured, otherwise return JSON
+    frontend = settings.FRONTEND_URL.rstrip("/")
+    if frontend:
+        redirect_path = "/email-verified" if result["message"] == "Email verified successfully." else "/login"
+        return RedirectResponse(
+            url=f"{frontend}{redirect_path}?verified=true",
+            status_code=status.HTTP_302_FOUND,
+        )
+    return success_response(
+        status_code=status.HTTP_200_OK,
+        message=result["message"],
+    )
+
+
+@auth.post(
+    "/verify-email",
+    status_code=status.HTTP_200_OK,
+    summary="Verify email address via token (POST — for programmatic API calls)",
+)
+def verify_email(
+    body: VerifyEmailRequest,
+    db: Session = Depends(get_db),
+):
+    result = auth_service.verify_email(body.token, db)
     return success_response(
         status_code=status.HTTP_200_OK,
         message=result["message"],

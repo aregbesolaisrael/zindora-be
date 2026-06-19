@@ -18,6 +18,7 @@ from api.v1.schemas.vendor import ApproveVerificationRequest, RejectVerification
 from api.v1.schemas.verification import (
     VerificationApplicationAdminRead,
 )
+from api.v1.schemas.listings import ListingUpdate
 from api.v1.schemas.admin import (
     ApproveApplicationRequest,
     RejectApplicationRequest,
@@ -359,6 +360,42 @@ def moderate_listing(
 ):
     data = admin_service.moderate_listing(listing_id, body.status, body.reason, current_user, db)
     return success_response(status_code=200, message="Listing status updated.", data=data)
+
+
+@admin.patch("/listings/{listing_id}", status_code=200, summary="Update any listing (admin/moderator)")
+def update_listing_admin(
+    listing_id: str,
+    body: ListingUpdate,
+    current_user=Depends(moderator_or_admin),
+    db: Session = Depends(get_db),
+):
+    data = admin_service.update_listing_admin(
+        listing_id=listing_id,
+        body=body.model_dump(exclude_none=True),
+        actor=current_user,
+        db=db,
+    )
+    return success_response(status_code=200, message="Listing updated by admin.", data=data)
+
+
+@admin.post("/listings/{listing_id}/feature", status_code=200, summary="Feature a listing")
+def feature_listing(
+    listing_id: str,
+    current_user=Depends(admin_only),
+    db: Session = Depends(get_db),
+):
+    data = admin_service.set_listing_featured(listing_id, True, current_user, db)
+    return success_response(status_code=200, message="Listing featured.", data=data)
+
+
+@admin.delete("/listings/{listing_id}/feature", status_code=200, summary="Unfeature a listing")
+def unfeature_listing(
+    listing_id: str,
+    current_user=Depends(admin_only),
+    db: Session = Depends(get_db),
+):
+    data = admin_service.set_listing_featured(listing_id, False, current_user, db)
+    return success_response(status_code=200, message="Listing unfeatured.", data=data)
 
 
 @admin.post("/listings/{listing_id}/flag", status_code=201, summary="Flag a listing")

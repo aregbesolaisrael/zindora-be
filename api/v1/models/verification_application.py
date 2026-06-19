@@ -33,6 +33,10 @@ ALLOWED_TRANSITIONS: dict[ApplicationStatus, list[ApplicationStatus]] = {
     ApplicationStatus.draft: [ApplicationStatus.submitted],
     ApplicationStatus.submitted: [
         ApplicationStatus.under_review,
+        # Allow direct approve/reject without a manual "move to under_review" step
+        ApplicationStatus.approved,
+        ApplicationStatus.rejected,
+        ApplicationStatus.requires_more_info,
     ],
     ApplicationStatus.under_review: [
         ApplicationStatus.approved,

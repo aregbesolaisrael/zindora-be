@@ -1,13 +1,74 @@
-import os, requests, io, mimetypes, cv2, asyncio
+import os, requests, io, mimetypes, asyncio, shutil
 from typing import List, Optional, Union
 from secrets import token_hex
 from fastapi import HTTPException, status, UploadFile
 from pathlib import Path
+from urllib.parse import urlparse
 from api.utils.settings import settings
 from api.utils.minio_service import minio_service
 
+try:
+    import cv2
+except ImportError:  # pragma: no cover - optional dependency
+    cv2 = None
+
 
 # BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+# ---------------------------------------------------------------------------
+# Local media helpers
+# ---------------------------------------------------------------------------
+
+LOCAL_MEDIA_DIR = Path("media")
+
+
+def save_upload_to_local_media(
+    file: UploadFile,
+    allowed_extensions: Optional[list] = None,
+    media_dir: Optional[Union[Path, str]] = None,
+):
+    """Persist an uploaded file to the local media directory and return its path."""
+
+    if not file or not file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="File cannot be blank"
+        )
+
+    file_extension = file.filename.split(".")[-1].lower()
+    if allowed_extensions and file_extension not in allowed_extensions:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid file format"
+        )
+
+    media_path = Path(media_dir or LOCAL_MEDIA_DIR)
+    media_path.mkdir(parents=True, exist_ok=True)
+
+    new_filename = f"{token_hex(8)}.{file_extension}"
+    file_path = media_path / new_filename
+
+    with file_path.open("wb") as handle:
+        shutil.copyfileobj(file.file, handle)
+
+    return str(file_path)
+
+
+def delete_local_media_file(
+    file_url_or_path: str, media_dir: Optional[Union[Path, str]] = None
+):
+    """Remove a local media file given either a URL or a filesystem path."""
+
+    if not file_url_or_path:
+        return
+
+    parsed = urlparse(file_url_or_path)
+    candidate = parsed.path if parsed.scheme else file_url_or_path
+    filename = os.path.basename(candidate)
+    if not filename:
+        return
+
+    file_path = Path(media_dir or LOCAL_MEDIA_DIR) / filename
+    if file_path.exists():
+        file_path.unlink()
 
 
 async def upload_file_to_current_dir(
@@ -140,6 +201,12 @@ def delete_file(file_path: str):
 
 
 async def contains_face(image_path):
+    if cv2 is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Face detection is unavailable because OpenCV is not installed.",
+        )
+
     face_cascade = cv2.CascadeClassifier(
         cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
     )

@@ -1,5 +1,10 @@
 import sys
-import uvicorn, os, time
+import os
+import time
+try:
+    import uvicorn
+except ImportError:  # pragma: no cover - optional at import time for tests
+    uvicorn = None
 from typing import Optional
 from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException, Query, Request
@@ -47,7 +52,12 @@ origins = [
     "http://localhost:3001",
     "http://localhost:5173",
     "http://localhost:5174",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174",
 ]
+
 
 
 # In-memory request counter by endpoint and IP address
@@ -58,7 +68,7 @@ request_counter = defaultdict(lambda: defaultdict(int))
 class RequestCountMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         endpoint = request.url.path
-        ip_address = request.client.host
+        ip_address = request.client.host if request.client else "127.0.0.1"
         request_counter[endpoint][ip_address] += 1
         response = await call_next(request)
         return response
@@ -89,7 +99,7 @@ async def log_requests(request: Request, call_next):
     formatted_process_time = f"{process_time:.3f}s"
 
     # Capture request and response details
-    client_ip = request.client.host
+    client_ip = request.client.host if request.client else "127.0.0.1"
     method = request.method
     url = request.url.path
     status_code = response.status_code

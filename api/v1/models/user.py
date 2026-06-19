@@ -106,3 +106,21 @@ class User(BaseTableModel):
         foreign_keys="VendorVerificationApplication.vendor_id",
         order_by="VendorVerificationApplication.created_at",
     )
+
+    # Chat relationships
+    buyer_chat_rooms = relationship(
+        "ChatRoom",
+        foreign_keys="ChatRoom.buyer_id",
+        back_populates="buyer",
+        cascade="all, delete-orphan",
+    )
+    seller_chat_rooms = relationship(
+        "ChatRoom",
+        foreign_keys="ChatRoom.seller_id",
+        back_populates="seller",
+        cascade="all, delete-orphan",
+    )
+    sent_messages = relationship(
+        "ChatMessage",
+        back_populates="sender",
+    )

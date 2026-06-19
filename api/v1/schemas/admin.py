@@ -18,13 +18,16 @@ from pydantic import BaseModel, ConfigDict, Field
 # ---------------------------------------------------------------------------
 
 class ApproveApplicationRequest(BaseModel):
-    lga_verified: bool = True
-    site_checked: bool = True
+    lga_verified: bool = False
+    site_checked: bool = False
+    engagement_video_url: Optional[str] = None
+    social_platform: Optional[str] = None
+    agent_notes: Optional[str] = None
     internal_notes: Optional[str] = None
 
 
 class RejectApplicationRequest(BaseModel):
-    rejection_reason: str = Field(..., min_length=5)
+    rejection_reason: str = Field(..., min_length=1)
     internal_notes: Optional[str] = None
 
 
@@ -34,9 +37,9 @@ class RequestMoreInfoRequest(BaseModel):
 
 
 class AssignReviewerRequest(BaseModel):
-    reviewer_id: str
-    agent_id: Optional[str] = None
+    agent_id: str
     agent_name: Optional[str] = None
+    assigned_to: Optional[str] = None
 
 
 class SuspendVendorRequest(BaseModel):
@@ -53,7 +56,6 @@ class UpdateUserStatusRequest(BaseModel):
 
 
 class FlagRequest(BaseModel):
-    target_type: str = Field(..., pattern="^(listing|user)$")
     reason: str = Field(..., min_length=5)
     notes: Optional[str] = None
 

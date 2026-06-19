@@ -1,8 +1,16 @@
 from datetime import timedelta
 import json, requests, os
 from uuid import uuid4
-from minio import Minio
-from minio.error import S3Error
+from fastapi import HTTPException, status
+
+try:
+    from minio import Minio
+    from minio.error import S3Error
+except ImportError:  # pragma: no cover - optional dependency
+    Minio = None
+
+    class S3Error(Exception):
+        pass
 
 from api.utils.settings import settings
 from api.utils.mime_types import mime_types
@@ -11,6 +19,11 @@ from api.utils.mime_types import mime_types
 class MinioService:
 
     def __init__(self):
+        self.available = Minio is not None
+        if not self.available:
+            self.minio_client = None
+            return
+
         self.minio_client = Minio(
             endpoint="media.tifi.tv",
             access_key=settings.MINIO_ACCESS_KEY,
@@ -18,8 +31,16 @@ class MinioService:
             secure=True,
         )
 
+    def _require_client(self):
+        if not self.available or self.minio_client is None:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="File storage is unavailable because the MinIO dependency is not installed.",
+            )
+
     def __make_public(self, bucket_name: str):
         """This function makes a bucket public"""
+        self._require_client()
 
         policy = {
             "Version": "2012-10-17",
@@ -39,6 +60,7 @@ class MinioService:
     def generate_presigned_url(
         self, object_name: str, response_content_disposition: str = None
     ):
+        self._require_client()
         bucket_name = "tifi"
         try:
             url = self.minio_client.presigned_get_object(
@@ -68,6 +90,7 @@ class MinioService:
             source_file (str): File path to the file to be save to minio bucket
             destination_file (str): Path to where the file should be saved in minio bucket
         """
+        self._require_client()
 
         # file_extension = source_file.split('.')[-1]
         # content_type = mime_types[file_extension]
@@ -109,6 +132,7 @@ class MinioService:
         # content_type: str = 'application/octet-stream'
     ):
         """This function uploads a file to temporary bucket in minio"""
+        self._require_client()
 
         bucket_name = "tifi"
         file_extension = source_file.split(".")[-1]
@@ -144,6 +168,7 @@ class MinioService:
         Args:
             url (str): File url
         """
+        self._require_client()
 
         try:
             # Get save file extension from url

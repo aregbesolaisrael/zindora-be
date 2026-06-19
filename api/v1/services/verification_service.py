@@ -100,26 +100,38 @@ class VerificationService:
         video_list: list,
         db: Session,
     ) -> None:
-        """Delete existing videos and add new ones from the validated list."""
+        """Delete existing videos and add new ones from the validated list.
+
+        video_list may contain either Pydantic model instances (with attribute
+        access) or plain dicts (when the caller already called .model_dump()).
+        Both forms are handled transparently via the _vget helper.
+        """
+        def _vget(v, key, default=None):
+            """Get a field from a video item whether it is a dict or an object."""
+            if isinstance(v, dict):
+                return v.get(key, default)
+            return getattr(v, key, default)
+
         for old in app.videos:
             db.delete(old)
         db.flush()
 
-        has_primary = any(v.is_primary for v in video_list)
+        has_primary = any(_vget(v, "is_primary", False) for v in video_list)
 
         for idx, v in enumerate(video_list):
-            meta = build_video_metadata(v.original_url)
-            is_primary = v.is_primary if has_primary else (idx == 0)
+            original_url = _vget(v, "original_url")
+            meta = build_video_metadata(original_url)
+            is_primary = _vget(v, "is_primary", False) if has_primary else (idx == 0)
             video = VendorVerificationVideo(
                 application_id=app.id,
                 vendor_id=app.vendor_id,
-                original_url=v.original_url,
+                original_url=original_url,
                 video_id=meta["video_id"],
                 canonical_url=meta["canonical_url"],
                 embed_url=meta["embed_url"],
                 thumbnail_url=meta["thumbnail_url"],
                 platform=meta["platform"],
-                display_order=v.display_order if hasattr(v, "display_order") else idx,
+                display_order=_vget(v, "display_order", idx),
                 is_primary=is_primary,
                 review_status=VideoReviewStatus.pending,
                 is_visible=False,
@@ -138,10 +150,7 @@ class VerificationService:
         if active:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail=(
-                    f"You already have an active application (status: {active.status.value}). "
-                    "Reapply only after rejection or expiry."
-                ),
+                detail="An active application already exists. Use PATCH /vendor/verification/draft to update it.",
             )
 
         # Determine round number from previous applications
@@ -345,26 +354,45 @@ class VerificationService:
         app = self._get_or_404(app_id, db)
         vendor = db.query(User).filter(User.id == app.vendor_id).first()
 
-        self._transition(app, ApplicationStatus.approved, admin, body.get("internal_notes"), db)
-        app.approved_at = datetime.now(timezone.utc)
-        app.lga_verified = body.get("lga_verified", True)
-        app.site_checked = body.get("site_checked", True)
-        if body.get("internal_notes"):
-            app.internal_notes = body["internal_notes"]
+        # Merge agent_notes and internal_notes into the single internal_notes column
+        notes_parts = [
+            p for p in [body.get("agent_notes"), body.get("internal_notes")] if p
+        ]
+        merged_notes = " | ".join(notes_parts) if notes_parts else None
 
-        # Mark videos visible
-        for video in app.videos:
-            video.is_visible = True
-            video.review_status = VideoReviewStatus.approved
+        if app.status == ApplicationStatus.approved:
+            # Idempotent update: Just update fields, skip state transition
+            if "lga_verified" in body:
+                app.lga_verified = body["lga_verified"]
+            if "site_checked" in body:
+                app.site_checked = body["site_checked"]
+            if merged_notes:
+                if app.internal_notes:
+                    app.internal_notes += f" | {merged_notes}"
+                else:
+                    app.internal_notes = merged_notes
+            db.commit()
+        else:
+            self._transition(app, ApplicationStatus.approved, admin, merged_notes, db)
+            app.approved_at = datetime.now(timezone.utc)
+            app.lga_verified = body.get("lga_verified", False)
+            app.site_checked = body.get("site_checked", False)
+            if merged_notes:
+                app.internal_notes = merged_notes
 
-        # Promote user trust status
-        if vendor:
-            vendor.is_verified = True
+            # Mark videos visible
+            for video in app.videos:
+                video.is_visible = True
+                video.review_status = VideoReviewStatus.approved
 
-        db.commit()
+            # Promote user trust status
+            if vendor:
+                vendor.is_verified = True
 
-        if vendor:
-            send_verification_approved_email(vendor.email, vendor.full_name)
+            db.commit()
+
+            if vendor:
+                send_verification_approved_email(vendor.email, vendor.full_name)
 
         db.refresh(app)
         return VerificationApplicationAdminRead.from_orm_model(app).model_dump()
@@ -415,14 +443,13 @@ class VerificationService:
         from api.utils.email import send_agent_assigned_email
 
         app = self._get_or_404(app_id, db)
-        reviewer_id = body["reviewer_id"]
-        reviewer = db.query(User).filter(User.id == reviewer_id).first()
-        if not reviewer:
-            raise HTTPException(status_code=404, detail="Reviewer user not found.")
 
-        app.assigned_to = reviewer_id
         app.agent_id = body.get("agent_id")
-        app.agent_name = body.get("agent_name") or reviewer.full_name
+        app.agent_name = body.get("agent_name")
+        app.assigned_to = body.get("assigned_to")
+
+        # Append status history entry
+        self._transition(app, app.status, admin, f"Assigned to {app.agent_name or app.agent_id}", db)
 
         vendor = db.query(User).filter(User.id == app.vendor_id).first()
         db.commit()

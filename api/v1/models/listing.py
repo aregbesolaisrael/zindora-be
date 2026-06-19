@@ -69,7 +69,7 @@ class Listing(BaseTableModel):
     status = Column(
         SAEnum(ListingStatus, name="listingstatus", create_type=True),
         nullable=False,
-        default=ListingStatus.draft,
+        default=ListingStatus.active,
         index=True,
     )
 
@@ -93,4 +93,7 @@ class Listing(BaseTableModel):
     )
     favorites = relationship(
         "FavoriteListing", back_populates="listing", cascade="all, delete-orphan"
+    )
+    chat_rooms = relationship(
+        "ChatRoom", back_populates="listing"
     )

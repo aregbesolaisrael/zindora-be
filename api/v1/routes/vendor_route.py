@@ -185,7 +185,7 @@ def reapply_new_verification(
 
 
 @vendor.patch(
-    "/verification",
+    "/verification/draft",
     status_code=status.HTTP_200_OK,
     summary="Update a draft verification application",
 )
